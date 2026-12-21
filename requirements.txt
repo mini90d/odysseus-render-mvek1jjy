@@ -1,16 +1,16 @@
 # Core runtime dependencies, pinned for reproducible builds.
 # Tested against Python 3.14 (see Dockerfile / Dockerfile.render). Bump
 # deliberately after verifying the app still boots and tests pass.
-fastapi==0.165.1
-uvicorn==0.55.0
-python-multipart==0.0.34
+fastapi==0.168.3
+uvicorn==0.58.0
+python-multipart==0.0.36
 python-dotenv==1.2.4
 httpx==0.29.0
 httpcore==1.0.9
 pydantic==2.14.4
 pydantic-settings==2.16.4
-SQLAlchemy==2.1.9
-pypdf==7.2.0
+SQLAlchemy==2.1.10
+pypdf==7.4.1
 beautifulsoup4==4.15.0
 charset-normalizer==3.5.3
 numpy==2.5.5
@@ -20,7 +20,7 @@ numpy==2.5.5
 # chromadb-client is the lightweight HTTP client (talks to a standalone
 # ChromaDB service); fastembed runs local ONNX embeddings.
 chromadb-client==1.5.9
-fastembed==0.9.1
+fastembed==0.10.0
 youtube-transcript-api==1.2.6
 # Markdown rendering for research reports (src/visual_report.py).
 # Imported at module-top so it's a hard core dep, not optional.
@@ -30,11 +30,11 @@ markdown==3.11.4
 # under a relaxed CSP, so the rendered HTML is allowlist-sanitized.
 nh3==0.3.8
 # Calendar .ics import/export (routes/calendar_routes.py).
-icalendar==7.3.2
+icalendar==7.3.3
 # Recurrence rule expansion for calendar events (routes/calendar_routes.py).
 # Imported directly as dateutil.rrule — make it explicit even though caldav
 # pulls it in transitively.
-python-dateutil==2.9.0.post0
+python-dateutil==4.0.0
 # CalDAV sync (src/caldav_sync.py). Handles PROPFIND discovery + REPORT
 # fetch across Radicale, Nextcloud, Apple, Fastmail; we'd be reinventing
 # the protocol without it.
@@ -45,8 +45,8 @@ bcrypt==5.1.0
 # breaking rewrite, so keep fresh installs on the maintained v1 line until the
 # servers are migrated together.
 mcp==1.30.0
-pyotp==2.12.4
-qrcode[pil]==8.2
-croniter==7.0.0
+pyotp==2.12.5
+qrcode[pil]==8.3.1
+croniter==8.0.0
 # Test/dev tooling (pytest, pytest-asyncio, httpx2) lives in requirements-dev.txt
 # so it stays out of the production image — see that file.
